@@ -1,0 +1,49 @@
+Top 10 Countries
+SQL
+SELECT country, COUNT(*) AS total_content
+FROM netflix_titles
+GROUP BY country
+ORDER BY total_content DESC
+LIMIT 10;
+
+Most Common Ratings
+SQL
+SELECT rating, COUNT(*)
+FROM netflix_titles
+GROUP BY rating
+ORDER BY COUNT(*) DESC;
+
+Latest Release Year
+SQL
+SELECT MAX(release_year)
+FROM netflix_titles;
+
+Movies Released After 2020
+SQL
+SELECT title, release_year
+FROM netflix_titles
+WHERE release_year > 2020;
+
+Window Function
+SELECT title,
+       release_year,
+       RANK() OVER (ORDER BY release_year DESC)
+FROM netflix_titles;
+
+CTE
+WITH recent_content AS (
+    SELECT *
+    FROM netflix_titles
+    WHERE release_year > 2018
+)
+SELECT type, COUNT(*)
+FROM recent_content
+GROUP BY type;
+
+Subquery
+SELECT title
+FROM netflix_titles
+WHERE release_year = (
+    SELECT MAX(release_year)
+    FROM netflix_titles
+);
